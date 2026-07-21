@@ -1,0 +1,14 @@
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+coverage.out
+coverage.html
+dist/
+tmp/
+.idea/
+.vscode/
+.env
+.env.*
+!.env.example

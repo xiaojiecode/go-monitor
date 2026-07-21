@@ -1,0 +1,33 @@
+monitor:
+  enabled: true
+  serviceKey: example_api
+  displayName: Example API
+  intervalSeconds: 15
+  maxQueryRangeDays: 31
+  storage:
+    # Leave driver and dsn empty when using NewWithPrimary to inherit the host DB.
+    driver: ""
+    dsn: ""
+    pool:
+      maxOpenConns: 5
+      maxIdleConns: 2
+  queue:
+    capacity: 4096
+    batchSize: 200
+    flushIntervalSeconds: 2
+  migration:
+    enabled: true
+  retention:
+    rawDays: 7
+    minuteDays: 90
+    hourDays: 730
+  postgresql:
+    enabled: false
+    intervalSeconds: 60
+    queryTimeoutMs: 500
+  exclude:
+    httpPaths:
+      - /health
+      - /metrics*
+    grpcMethods:
+      - /grpc.health.v1.Health/*
